@@ -45,4 +45,10 @@ class Project:
         self.script_md.write_text(to_markdown(script), encoding="utf-8")
 
     def load_script(self) -> Script:
-        return Script.model_validate_json(self.script_json.read_text(encoding="utf-8"))
+        """Laad het script; een script.md dat later bewerkt is dan script.json gaat voor."""
+        from .scriptmd import from_markdown
+
+        script = Script.model_validate_json(self.script_json.read_text(encoding="utf-8"))
+        if self.script_md.exists() and self.script_md.stat().st_mtime > self.script_json.stat().st_mtime:
+            script = from_markdown(self.script_md.read_text(encoding="utf-8"), script)
+        return script
