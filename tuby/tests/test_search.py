@@ -97,7 +97,20 @@ def test_download_writes_media_and_credits(tmp_path):
         {"name": "film.mp4", "format": "h.264", "size": "500"}]}))
     respx.get("https://archive.org/download/film/film_512kb.mp4").mock(return_value=httpx.Response(200, content=b"mp4"))
     files = download_selection(p)
-    assert [f.name for f in files] == ["00-1.jpg", "00-2.mp4"]
+    assert [f.name[:5] + f.suffix for f in files] == ["00-1-.jpg", "00-2-.mp4"]
     credits = json.loads(p.credits_json.read_text())
-    assert credits[0]["license"] == "Public domain" and credits[1]["file"] == "00-2.mp4"
+    assert credits[0]["license"] == "Public domain" and credits[1]["file"] == files[1].name
     assert credits[0]["scene"] == 0
+
+
+@respx.mock
+def test_changed_selection_downloads_the_new_image(tmp_path):
+    p = project_with_scenes(tmp_path, n=1)
+    p.candidates_json.write_text(json.dumps({"0": [cand(1).model_dump(), cand(2).model_dump()]}))
+    respx.get("https://media.example/1.jpg").mock(return_value=httpx.Response(200, content=b"one"))
+    respx.get("https://media.example/2.jpg").mock(return_value=httpx.Response(200, content=b"two"))
+    p.selection_json.write_text(json.dumps({"0": ["S:1"]}))
+    download_selection(p)
+    p.selection_json.write_text(json.dumps({"0": ["S:2"]}))
+    files = download_selection(p)
+    assert files[0].read_bytes() == b"two"

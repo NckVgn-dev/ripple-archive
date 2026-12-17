@@ -1,5 +1,6 @@
 """De gekozen beelden downloaden en de bronvermelding vastleggen."""
 
+import hashlib
 import json
 from pathlib import Path
 from urllib.parse import quote, urlparse
@@ -48,7 +49,9 @@ def download_selection(p: Project, client=None) -> list[Path]:
                     continue
                 c = cands[cid][1]
                 url = _resolve_ia(c.media_url[3:], c.kind, client) if c.media_url.startswith("ia:") else c.media_url
-                path = p.media_dir / f"{scene:02d}-{n}{_ext(url, c.kind)}"
+                # de id zit in de naam, zodat een gewijzigde keuze nooit een oud bestand hergebruikt
+                tag = hashlib.sha1(cid.encode()).hexdigest()[:8]
+                path = p.media_dir / f"{scene:02d}-{n}-{tag}{_ext(url, c.kind)}"
                 if not path.exists():
                     with client.stream("GET", url) as r:
                         r.raise_for_status()

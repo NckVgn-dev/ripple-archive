@@ -93,3 +93,16 @@ def test_loc_makes_protocol_relative_image_urls_absolute():
     with httpx.Client() as c:
         r = loc.search("ship", c)[0]
     assert r.media_url == "https://tile.loc.gov/l.jpg"
+
+
+@respx.mock
+def test_wikimedia_uses_resized_image_not_huge_original():
+    page = commons_page("File:Big.tif", "Public domain", mime="image/tiff")
+    page["imageinfo"][0]["thumburl"] = "https://upload.wikimedia.org/thumb/a/ab/Big.tif/lossy-page1-2560px-Big.tif.jpg"
+    route = respx.get(url__startswith="https://commons.wikimedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"pages": {"1": page}}}))
+    with httpx.Client() as c:
+        r = wikimedia.search("x", c)[0]
+    assert route.calls[0].request.url.params["iiurlwidth"] == "2560"
+    assert r.media_url.endswith("2560px-Big.tif.jpg")
+    assert "640px-" in r.preview_url
