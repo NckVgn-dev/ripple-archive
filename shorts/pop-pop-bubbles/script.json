@@ -1,0 +1,79 @@
+{
+  "id": "pop-pop-bubbles",
+  "title": "Pop Pop Bubbles!",
+  "format": { "aspect_ratio": "9:16", "width": 1080, "height": 1920, "fps": 30, "duration_seconds": 30, "loop": true },
+  "style": "bright glossy 3D cartoon animation, Pixar-like, soft studio lighting, saturated pastel colors, rounded shapes, big expressive eyes, exaggerated cute expressions, clean background, high detail, smooth motion",
+  "negative_style": "realistic, scary, dark, text, watermark, extra limbs, distorted faces",
+  "characters": {
+    "pip": "a tiny round baby duckling, fluffy lemon-yellow down, oversized glossy blue eyes with star highlights, small orange beak, chubby cheeks, a little blue swim ring around the belly",
+    "fizz": "a small lime-green baby frog with huge round eyes, rosy cheeks and a polka-dot shower cap",
+    "rosie": "a small pink baby piglet with a curly tail, big sparkly eyes and a yellow hair bow"
+  },
+  "setting": "a giant sunny bathtub filling the frame, mountains of white foam, floating rainbow bubbles, pastel tiles, a rubber-duck slide",
+  "character_sheet_prompt": "Character turnaround sheet on a white background: {pip}; {fizz}; {rosie}. Front, three-quarter and side views. {style}",
+  "music": {
+    "style": "bouncy kids pop nursery rhyme, 120 BPM, ukulele, xylophone, hand claps, bright female child-friendly vocal, playful and catchy",
+    "negative_style": "sad, slow, heavy drums, autotune",
+    "duration_seconds": 30,
+    "bpm": 120,
+    "lyrics": "[Hook]\nPOP!\n\n[Verse]\nPop pop pop, little bubbles pop!\nRed one, blue one, hop hop hop!\nSplash goes Pip in the bubbly tub,\nRub-a-dub-dub, scrub scrub scrub!\n\n[Verse]\nSlide with Fizz and Rosie too,\nWiggle wiggle, bubbles for you!\n\n[Outro]\nOne more time... ready? Dive!"
+  },
+  "shots": [
+    {
+      "n": 1, "start": 0, "end": 5, "role": "hook",
+      "characters": ["pip"],
+      "prompt": "Extreme close-up. A frame full of white bath foam; suddenly {pip} bursts out of the foam straight toward the camera, eyes go huge with a surprised gasp, then a giant happy grin, foam flecks flying at the lens. Fast push-in with a playful bounce. {setting}. {style}",
+      "camera": "extreme close-up, fast push-in",
+      "sfx": ["big pop", "sparkle chime", "baby giggle"],
+      "caption": "POP!"
+    },
+    {
+      "n": 2, "start": 5, "end": 10, "role": "build",
+      "characters": ["pip"],
+      "prompt": "{pip} puffs out chubby cheeks and blows a giant wobbly rainbow soap bubble that swells until it nearly fills the frame, iridescent swirls. Low angle, slow tilt up following the bubble. {setting}. {style}",
+      "camera": "low angle, tilt up",
+      "sfx": ["slide whistle up", "wobble boing"],
+      "caption": "Pop pop pop, little bubbles pop!"
+    },
+    {
+      "n": 3, "start": 10, "end": 15, "role": "satisfying",
+      "characters": ["pip"],
+      "prompt": "The giant rainbow bubble bursts into dozens of shiny red and blue mini bubbles that bounce on the foam like xylophone keys in rhythm; {pip} hops happily from bubble to bubble. Top-down wide shot. {setting}. {style}",
+      "camera": "top-down wide",
+      "sfx": ["xylophone plinks on beat", "tiny pops"],
+      "caption": "Red one, blue one, hop hop hop!"
+    },
+    {
+      "n": 4, "start": 15, "end": 20, "role": "action",
+      "characters": ["pip"],
+      "prompt": "{pip} cannonballs into the bath water with a big slow-motion splash, pops up wearing a fluffy foam beard, then scrubs with a round pink sponge as the foam sparkles. Medium shot. {setting}. {style}",
+      "camera": "medium shot, slow-motion splash ramping to normal speed",
+      "sfx": ["splash", "squeaky scrub", "sparkle ding"],
+      "caption": "Rub-a-dub-dub, scrub scrub scrub!"
+    },
+    {
+      "n": 5, "start": 20, "end": 25, "role": "payoff",
+      "characters": ["pip", "fizz", "rosie"],
+      "prompt": "{pip}, {fizz} and {rosie} zoom down a yellow rubber-duck water slide together, land in the foam and do a cute wiggle dance while bubbles pop around them in rhythm. Tracking shot down the slide, then a wide dance shot. {setting}. {style}",
+      "camera": "tracking shot, whip-pan to wide",
+      "sfx": ["wheee", "squeaky toy honks", "pops on beat"],
+      "caption": "Wiggle wiggle, bubbles for you!"
+    },
+    {
+      "n": 6, "start": 25, "end": 30, "role": "loop",
+      "characters": ["pip"],
+      "prompt": "{pip} winks at the camera, then dives head-first into the mountain of white foam; the camera pushes into the foam until the whole frame is pure white bubbles. {setting}. {style}",
+      "camera": "push-in to full-frame foam texture",
+      "sfx": ["whoosh", "soft bloop"],
+      "caption": "One more time... ready? Dive!",
+      "loop_note": "The last frame must match shot 1's first frame (full-frame white foam)."
+    }
+  ],
+  "captions": { "font": "montserrat", "position": "center", "words_per_chunk": 1, "size": 110 },
+  "publish": {
+    "title": "Pop Pop Bubbles! 🫧 Bath Time Song for Kids #shorts",
+    "description": "Pop, hop and splash with Pip the duckling! A bubbly bath-time sing-along for toddlers. 🦆🫧 #nurseryrhymes #kidssongs #bathtime #shorts",
+    "tags": ["nursery rhymes", "kids songs", "bath song", "bubbles song", "toddler songs", "baby duck", "3d cartoon for kids"],
+    "made_for_kids": true
+  }
+}
