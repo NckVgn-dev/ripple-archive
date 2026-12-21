@@ -20,6 +20,7 @@ Options (after the "--"):
   --engine NAME    eevee (default, fastest on a GPU) or cycles (slower, path traced)
   --frames A-B     render only part of the 300 frames, such as 1-60
   --still N        render frame N as a PNG instead of a video
+  --samples N      override the render samples (lower = faster, noisier)
 """
 
 import argparse
@@ -46,6 +47,7 @@ ap.add_argument("--preview", action="store_true")
 ap.add_argument("--engine", default="eevee", choices=["eevee", "cycles"])
 ap.add_argument("--frames", default=None)
 ap.add_argument("--still", type=int, default=None)
+ap.add_argument("--samples", type=int, default=None)
 args = ap.parse_args(argv)
 OUT = os.path.abspath(args.out)
 os.makedirs(OUT, exist_ok=True)
@@ -556,7 +558,7 @@ if args.engine == "eevee":
             break
         except TypeError:
             continue
-    scene.eevee.taa_render_samples = 16 if args.preview else 64
+    scene.eevee.taa_render_samples = args.samples or (16 if args.preview else 64)
     for attr in ("use_raytracing", "use_gtao", "use_soft_shadows"):
         if hasattr(scene.eevee, attr):
             setattr(scene.eevee, attr, True)
@@ -577,7 +579,7 @@ else:
                 break
         except TypeError:
             continue
-    scene.cycles.samples = 24 if args.preview else 96
+    scene.cycles.samples = args.samples or (24 if args.preview else 96)
     scene.cycles.use_denoising = True
 
 print(f"[pip] engine={r.engine} size={r.resolution_x}x{r.resolution_y} out={OUT}")
