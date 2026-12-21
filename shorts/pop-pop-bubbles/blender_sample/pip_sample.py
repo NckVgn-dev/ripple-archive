@@ -431,14 +431,14 @@ kf(cam, 250, location=(0, -11.0, 4.4))
 kf(target, 250, location=(0, -0.3, 1.4))
 # Follow the dive, then push into the foam: the last frame equals the first.
 kf(cam, 264, location=(0, -9.5, 3.0))
-kf(target, 264, location=(0, -0.4, 1.6))
+kf(target, 264, location=(0, -0.4, 2.4))
 kf(cam, 288, location=CLOSE)
 kf(target, 288, location=CLOSE_T)
 kf(cam, FRAMES, location=CLOSE)
 kf(target, FRAMES, location=CLOSE_T)
 
 # ---------------------------------------------------------------- captions (pinned to the camera)
-def caption(text, start, end, size, mat, y=1.15):
+def caption(text, start, end, size, mat, y=1.0):
     curve = bpy.data.curves.new(text, "FONT")
     curve.body = text
     curve.align_x, curve.align_y = "CENTER", "CENTER"
@@ -463,10 +463,10 @@ def caption(text, start, end, size, mat, y=1.15):
 
 
 caption("POP!", 6, 45, 0.75, caption_mats[0])
-caption("Pop pop pop!", 112, 170, 0.26, caption_mats[1])
+caption("Pop pop pop!", 112, 170, 0.21, caption_mats[1])
 caption("Little bubbles\npop!", 172, 200, 0.22, caption_mats[3])
 caption("Red! Blue!\nHop hop hop!", 206, 248, 0.22, caption_mats[2])
-caption("Ready?\nDIVE!", 250, 280, 0.42, caption_mats[0])
+caption("Ready?\nDIVE!", 250, 280, 0.3, caption_mats[0])
 
 # ---------------------------------------------------------------- lights
 def light(kind, name, loc, energy, color=(1, 1, 1), size=None, rot=None):
